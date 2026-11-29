@@ -30,6 +30,8 @@ class Solution {
                     return root;
                 }
                 temp = temp.right;
+            }else if(temp.val == val){
+                return root;
             }else{
                 if(temp.left == null){
                     temp.left = node;
