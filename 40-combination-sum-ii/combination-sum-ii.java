@@ -1,33 +1,29 @@
 class Solution {
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
-      int n = candidates.length;
-      Arrays.sort(candidates);
-      List<List<Integer>> ans = new ArrayList<>();
-      List<Integer> curr = new ArrayList<>();
-      int sum = 0, startIndex = 0;
-      recurse(candidates, target, n, sum, startIndex, ans, curr);
-      return ans;
+        int n = candidates.length;
+        List<Integer> curr = new ArrayList<>();
+        List<List<Integer>> ans = new ArrayList<>();
+        int sum = 0;
+        int index = 0;
+        Arrays.sort(candidates);
+        backtrack(sum, target, index, curr, ans, candidates, n);
+        return ans;
     }
 
-    private void recurse(int[] nums, int target, int n, int sum, int startIndex, List<List<Integer>> ans, List<Integer> curr){
+    private void backtrack(int sum, int target, int index, List<Integer>curr, List<List<Integer>>ans, int[] nums, int n){
+        if(sum > target){
+            return;
+        }
         if(sum == target){
             ans.add(new ArrayList<>(curr));
             return;
         }
-        if(sum > target){
-            return;
-        }
 
-        for(int i=startIndex; i<n; i++){
-            if(i>startIndex && nums[i] == nums[i-1]){
-                continue;
-            }
-            sum+=nums[i];
+        for(int i=index; i<n; i++){
+            if(i>index && nums[i] == nums[i-1]) continue;
             curr.add(nums[i]);
-            recurse(nums, target, n, sum, i+1, ans, curr);
-
-            sum-=curr.get(curr.size() - 1);
-            curr.remove(curr.size() - 1);
+            backtrack(sum + nums[i], target, i+1, curr, ans, nums, n);
+            curr.remove(curr.size()-1);
         }
     }
 }
