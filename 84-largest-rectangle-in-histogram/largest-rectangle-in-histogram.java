@@ -2,7 +2,7 @@ class Solution {
     public int largestRectangleArea(int[] heights) {
         int n = heights.length;
 
-        if(n == 0) return 0;
+        //if(n == 0) return 0;
         if(n == 1) return heights[0];
 
         int[] next = new int[n];
