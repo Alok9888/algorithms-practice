@@ -1,26 +1,20 @@
 class Solution {
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        List<List<Integer>> ans = new ArrayList<>();
         List<Integer> curr = new ArrayList<>();
-        int n = nums.length;
+        List<List<Integer>> ans = new ArrayList<>();
         Arrays.sort(nums);
-
-        recurse(nums, n, 0, ans, curr);
-        return ans; 
+        dfs(nums, curr, ans, 0);
+        return ans;
     }
 
-    private void recurse(int[] nums, int n, int startIndex, List<List<Integer>> ans, List<Integer> curr){
+    private void dfs(int[] nums, List<Integer> curr, List<List<Integer>> ans, int startIndex){
         ans.add(new ArrayList<>(curr));
 
-        for(int i=startIndex; i<n; i++){
-            if(i > startIndex && nums[i] == nums[i-1]) continue;
+        for(int i=startIndex; i<nums.length; i++){
+            if(i>startIndex && nums[i] == nums[i-1]) continue;
             curr.add(nums[i]);
-
-            recurse(nums, n, i+1, ans, curr);
-
+            dfs(nums, curr, ans, i+1);
             curr.remove(curr.size() - 1);
         }
     }
 }
-
-
