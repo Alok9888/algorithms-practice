@@ -5,7 +5,7 @@ class Solution {
         int [] vis = new int[numCourses];
         for(int i=0; i<numCourses; i++) adj.add(new ArrayList<>());
         for(int[] sub : prerequisites){
-            adj.get(sub[0]).add(sub[1]);
+            adj.get(sub[1]).add(sub[0]);
         }
         for(int i=0; i<numCourses; i++){
             if(vis[i] == 0) dfs(i, vis, adj);
