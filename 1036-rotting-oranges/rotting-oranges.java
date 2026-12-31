@@ -9,6 +9,7 @@ class Solution {
         
         Queue<int[]> que = new LinkedList<>();
 
+        //Initialize queue (rotten oranges)
         for(int i=0; i<n; i++){
             for(int j=0; j<m; j++){
                 if(grid[i][j] == 2){
@@ -20,8 +21,11 @@ class Solution {
         while(!que.isEmpty()){
 
             int levelSize = que.size();
+
+            //Determines if any rot even happened in current minute
             boolean rot_happened = false;
 
+            //Level traversal
             for(int i=0; i<levelSize; i++){
                 int curr[] = que.poll();
 
@@ -54,7 +58,9 @@ class Solution {
                     que.offer(new int[]{row_above, col});
                 }
             }
+
             if(rot_happened)minutes++;
+            else break;
         }
 
         for(int i=0; i<n; i++){
