@@ -5,17 +5,22 @@ class Solution {
         int right = n - 1;
         int mid = 0;
 
-        while(left <= right){
-            mid = left + (right - left)/2;
-            if((mid<n-1 && mid>0) && nums[mid] != nums[mid+1] && nums[mid] != nums[mid-1]) return nums[mid];
-            boolean first_of_pair = (mid<n-1 && nums[mid] == nums[mid+1]) ? true : false;
+        while (left <= right) {
+            mid = left + (right - left) / 2;
 
-            if(first_of_pair){
-                if(mid%2 == 0) left = mid + 1;
-                else right = mid - 1;
-            }else{
-                if(mid%2 == 0) right = mid - 1;
-                else left = mid + 1;
+            boolean isSingle = mid > 0 && mid < n - 1 && nums[mid] != nums[mid - 1] && nums[mid] != nums[mid + 1];
+
+            if (isSingle) return nums[mid];
+
+            boolean firstOfPair = mid < n - 1 && nums[mid] == nums[mid + 1];
+            boolean evenIndex = mid % 2 == 0;
+
+            if (firstOfPair) {
+                if (evenIndex) left = mid + 1;   // before single
+                else right = mid - 1;            // after single
+            } else {
+                if (evenIndex) right = mid - 1;  // after single
+                else left = mid + 1;             // before single
             }
         }
 
